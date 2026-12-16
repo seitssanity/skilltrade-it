@@ -59,6 +59,10 @@
       init.body = JSON.stringify(opts.body);
     }
 
+    if (window.SkillShareLocalApi) {
+      return window.SkillShareLocalApi.request(path, opts);
+    }
+
     let response;
     try {
       response = await fetch('/api' + path, init);
@@ -158,7 +162,7 @@
     const node = document.createElement('span');
     node.className = 'avatar' + (extraClass ? ' ' + extraClass : '') + (photoUrl ? ' has-photo' : '');
     node.style.setProperty('--hue', String(hueFor(name)));
-    if (typeof photoUrl === 'string' && /^\/uploads\/[\w.-]+$/.test(photoUrl)) {
+    if (typeof photoUrl === 'string' && /^(?:\/uploads\/[\w.-]+|data:image\/[a-z0-9.+-]+;base64,)/i.test(photoUrl)) {
       const img = document.createElement('img');
       img.className = 'avatar-img';
       img.src = photoUrl;
