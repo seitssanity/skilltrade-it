@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход и регистрация — SkillTrade IT</title>
+  <meta name="description" content="Войдите в аккаунт SkillTrade IT или создайте новый, чтобы общаться, публиковать проекты и находить единомышленников.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="auth">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth" hidden>
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="page-label">Вход и регистрация</p>
+
+    <div class="auth-wrap">
+      <section class="auth-intro" aria-labelledby="auth-intro-title">
+        <span class="eyebrow">SkillTrade IT</span>
+        <h1 id="auth-intro-title">Знания растут, когда ими делятся</h1>
+        <p>Создайте профиль, расскажите о навыках и найдите людей, с которыми интересно учиться и работать.</p>
+        <ul class="auth-benefits">
+          <li>Личные сообщения и планирование встреч</li>
+          <li>Публикации с фото и видео, комментарии и обратная связь</li>
+          <li>Каталог специалистов по направлению, должности, программе и уровню</li>
+        </ul>
+        <img class="auth-photo" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80" alt="Команда специалистов работает за ноутбуками" loading="lazy" width="1000" height="667">
+      </section>
+
+      <section class="panel auth-card" aria-label="Форма входа и регистрации">
+        <form class="auth-form" id="login-form" novalidate>
+          <h2>Вход в аккаунт</h2>
+          <p class="auth-sub">Рады видеть вас снова. Введите данные аккаунта.</p>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required maxlength="72">
+          </div>
+          <p class="form-error" id="login-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-lg btn-block" id="login-submit" type="submit">Войти</button>
+          <p class="auth-switch">Ещё нет аккаунта? <button class="link-btn" type="button" data-switch="register">Зарегистрироваться</button></p>
+        </form>
+
+        <form class="auth-form" id="register-form" novalidate hidden>
+          <h2>Создание аккаунта</h2>
+          <p class="auth-sub">Заполните короткую анкету — профиль можно изменить позже.</p>
+          <div class="field">
+            <label for="register-name">Имя и фамилия</label>
+            <input class="input" id="register-name" name="name" type="text" autocomplete="name" placeholder="Например, Анна Смирнова" required minlength="2" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input class="input" id="register-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="register-password">Пароль</label>
+            <input class="input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="Не менее 8 символов" required minlength="8" maxlength="72">
+            <span class="form-hint">От 8 до 72 символов.</span>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="register-direction">Направление IT</label>
+              <select class="select" id="register-direction" name="direction" required></select>
+            </div>
+            <div class="field">
+              <label for="register-level">Уровень</label>
+              <select class="select" id="register-level" name="level" required></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="register-position">Должность</label>
+              <select class="select" id="register-position" name="position" required></select>
+            </div>
+            <div class="field">
+              <label for="register-program">Языки программирования</label>
+              <select class="select" id="register-program" name="program" required></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="register-skills">Навыки</label>
+            <input class="input" id="register-skills" name="skills" type="text" placeholder="Python, SQL, аналитика" required>
+            <span class="form-hint">Через запятую. Укажите то, чем готовы делиться.</span>
+          </div>
+          <div class="field">
+            <label for="register-about">О себе <span class="muted">(необязательно)</span></label>
+            <textarea class="textarea" id="register-about" name="about" maxlength="600" placeholder="Коротко о вашем опыте и интересах"></textarea>
+          </div>
+          <p class="form-error" id="register-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-lg btn-block" id="register-submit" type="submit">Создать аккаунт</button>
+          <p class="auth-switch">Уже есть аккаунт? <button class="link-btn" type="button" data-switch="login">Войти</button></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

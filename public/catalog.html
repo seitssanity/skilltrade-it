@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог навыков — SkillTrade IT</title>
+  <meta name="description" content="Каталог навыков SkillTrade IT: найдите специалистов по направлению, должности, программе, уровню и навыкам.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="catalog">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth">
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-label">Каталог навыков</h1>
+
+    <div class="catalog-layout">
+      <aside class="filters" aria-label="Фильтры каталога">
+        <section class="panel filter-group">
+          <h2>Направления IT</h2>
+          <div class="filter-options" id="direction-filters"></div>
+        </section>
+
+        <section class="panel filter-group">
+          <h2>Уровень</h2>
+          <div class="filter-options" id="level-filters"></div>
+        </section>
+
+        <section class="panel filter-group">
+          <h2>Должность</h2>
+          <div class="filter-options filter-scroll" id="position-filters"></div>
+        </section>
+
+        <section class="panel filter-group">
+          <h2>Языки программирования</h2>
+          <div class="filter-options filter-scroll" id="language-filters"></div>
+        </section>
+
+        <button class="filters-reset" id="filters-reset" type="button">Сбросить фильтры</button>
+      </aside>
+
+      <section aria-label="Список специалистов">
+        <form class="panel search-bar" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Поиск навыка, должности или пользователя</label>
+          <input class="input" id="search-input" type="search" placeholder="Поиск навыка, должности или пользователя" autocomplete="off" maxlength="80">
+          <button class="btn btn-primary" type="submit">Найти</button>
+        </form>
+
+        <p class="results-meta" id="results-meta" aria-live="polite"></p>
+        <div class="users-grid" id="users-grid"></div>
+        <div class="empty-state panel" id="catalog-empty" hidden>
+          <strong>Ничего не найдено</strong>
+          <p id="catalog-empty-text">Попробуйте изменить запрос или снять часть фильтров.</p>
+          <div><button class="btn btn-outline btn-sm" id="empty-reset" type="button">Сбросить поиск</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

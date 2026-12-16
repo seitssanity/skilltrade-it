@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сообщения — SkillTrade IT</title>
+  <meta name="description" content="Личные сообщения и организация встреч на SkillTrade IT.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="messages">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth">
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-label">Сообщения</h1>
+
+    <div class="messages-layout">
+      <aside class="panel contacts-panel" aria-label="Контакты">
+        <h2>Контакты</h2>
+        <div class="contacts-list" id="contacts-list"></div>
+        <div class="contacts-empty" id="contacts-empty" hidden>
+          Пока нет диалогов. Найдите собеседника в каталоге навыков.
+          <div><a class="btn btn-soft btn-sm" href="catalog.html">Найти собеседника</a></div>
+        </div>
+      </aside>
+
+      <section class="panel chat-panel" aria-label="Переписка">
+        <div class="chat-empty" id="chat-empty">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12.5h5"/></svg>
+          </span>
+          <strong>Выберите диалог</strong>
+          <p>Откройте переписку слева или найдите собеседника в каталоге навыков.</p>
+          <a class="btn btn-outline btn-sm" href="catalog.html">Перейти в каталог</a>
+        </div>
+
+        <div class="chat-active" id="chat-active" hidden>
+          <div class="chat-head" id="chat-head">
+            <span id="chat-avatar"></span>
+            <div>
+              <h2 id="chat-name"></h2>
+              <p id="chat-role"></p>
+            </div>
+          </div>
+          <div class="chat-body" id="chat-body" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form" novalidate>
+            <label class="sr-only" for="message-input">Текст сообщения</label>
+            <input class="input" id="message-input" type="text" maxlength="2000" placeholder="Введите сообщение" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit" id="send-button">Отправить</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="panel meeting-panel" aria-labelledby="meeting-title">
+        <h2 id="meeting-title">Напоминание о встрече</h2>
+        <form class="meeting-form" id="meeting-form" novalidate>
+          <div class="field">
+            <label for="meeting-date">Дата</label>
+            <input class="input" id="meeting-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="meeting-time">Время</label>
+            <input class="input" id="meeting-time" type="time" required>
+          </div>
+          <div class="field">
+            <label for="meeting-topic">Тема</label>
+            <input class="input" id="meeting-topic" type="text" maxlength="100" placeholder="Например, разбор проекта" required>
+          </div>
+          <p class="form-error" id="meeting-error" role="alert" hidden></p>
+          <p class="form-success" id="meeting-success" role="status" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" id="meeting-submit">Назначить</button>
+          <p class="meeting-note" id="meeting-note">Выберите собеседника в диалоге, чтобы назначить встречу.</p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/messages.js"></script>
+</body>
+</html>

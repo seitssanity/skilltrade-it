@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Профиль пользователя — SkillTrade IT</title>
+  <meta name="description" content="Профиль участника SkillTrade IT: навыки, должность, программа, интересы, портфолио, публикации и уведомления.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth">
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-label" id="profile-label">Профиль пользователя</h1>
+
+    <div class="empty-state panel" id="profile-loading">Загружаем профиль…</div>
+
+    <div class="empty-state panel" id="profile-error" hidden>
+      <strong id="profile-error-title">Не удалось открыть профиль</strong>
+      <span id="profile-error-text"></span>
+      <div><a class="btn btn-primary btn-sm" href="catalog.html">Вернуться в каталог</a></div>
+    </div>
+
+    <div class="profile-layout" id="profile-layout" hidden>
+      <aside class="panel profile-side" id="profile-side" aria-label="Основная информация профиля"></aside>
+
+      <section class="panel profile-main" aria-label="Портфолио и публикации">
+        <form class="edit-form" id="profile-form" hidden>
+          <h2>Редактировать профиль</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="edit-name">Имя и фамилия</label>
+              <input class="input" id="edit-name" type="text" required minlength="2" maxlength="60" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="edit-position">Должность</label>
+              <select class="select" id="edit-position" required></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="edit-program">Языки программирования</label>
+              <select class="select" id="edit-program" required></select>
+            </div>
+            <div class="field">
+              <label for="edit-direction">Направление</label>
+              <select class="select" id="edit-direction"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="edit-level">Уровень</label>
+              <select class="select" id="edit-level"></select>
+            </div>
+            <div class="field">
+              <label for="edit-interests">Интересы</label>
+              <input class="input" id="edit-interests" type="text" placeholder="Python, React, DevOps">
+              <span class="form-hint">Через запятую. Помогают найти единомышленников.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="edit-about">О себе</label>
+            <textarea class="textarea" id="edit-about" maxlength="600" placeholder="Расскажите о своём опыте и том, чем готовы поделиться"></textarea>
+          </div>
+          <div class="field">
+            <label for="edit-skills">Навыки</label>
+            <input class="input" id="edit-skills" type="text" required placeholder="Python, Django, PostgreSQL">
+            <span class="form-hint">Через запятую, до 12 навыков.</span>
+          </div>
+          <p class="form-error" id="edit-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="edit-submit">Сохранить</button>
+            <button class="btn btn-outline" type="button" id="edit-cancel">Отмена</button>
+          </div>
+        </form>
+
+        <div class="tabs" role="tablist" aria-label="Разделы профиля">
+          <button class="tab is-active" type="button" role="tab" id="tab-btn-portfolio" aria-selected="true" aria-controls="tab-portfolio" data-tab="portfolio">Портфолио</button>
+          <button class="tab" type="button" role="tab" id="tab-btn-publications" aria-selected="false" aria-controls="tab-publications" data-tab="publications">Публикации</button>
+        </div>
+
+        <div id="tab-portfolio" role="tabpanel" aria-labelledby="tab-btn-portfolio">
+          <div class="portfolio-list" id="portfolio-list"></div>
+          <div class="empty-state" id="portfolio-empty" hidden>
+            <strong>Портфолио пока пустое</strong>
+            Добавьте первый проект, чтобы рассказать о своём опыте.
+          </div>
+
+          <div id="owner-tools" hidden>
+            <button class="btn btn-outline btn-block project-add" type="button" id="project-add">Добавить проект</button>
+            <form class="project-form project-form-wrap" id="project-form" hidden>
+              <h3>Новый проект</h3>
+              <div class="field">
+                <label for="project-title">Название</label>
+                <input class="input" id="project-title" type="text" required minlength="2" maxlength="100" placeholder="Например, сервис учёта заявок">
+              </div>
+              <div class="field">
+                <label for="project-desc">Описание</label>
+                <textarea class="textarea" id="project-desc" required minlength="5" maxlength="500" placeholder="Какую задачу решает проект и что вы сделали"></textarea>
+              </div>
+              <div class="field">
+                <label for="project-stack">Стек и инструменты</label>
+                <input class="input" id="project-stack" type="text" required placeholder="Python, Django, PostgreSQL">
+              </div>
+              <div class="field">
+                <label for="project-media">Фото или видео <span class="muted">(необязательно)</span></label>
+                <input class="input input-file" id="project-media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,video/ogg">
+                <span class="form-hint">Фото до 8 МБ (JPG, PNG, WebP, GIF), видео до 40 МБ (MP4, WebM, MOV). Один файл.</span>
+                <div class="media-preview" id="project-media-preview" hidden></div>
+              </div>
+              <p class="form-error" id="project-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" id="project-submit">Добавить в портфолио</button>
+                <button class="btn btn-outline" type="button" id="project-cancel">Отмена</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="tab-publications" role="tabpanel" aria-labelledby="tab-btn-publications" hidden>
+          <div class="publication-list" id="profile-posts"></div>
+          <div class="empty-state" id="profile-posts-empty" hidden>
+            <strong>Публикаций пока нет</strong>
+            Поделитесь опытом в сообществе — публикация появится здесь.
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel profile-notifications" id="notifications-panel" aria-label="Уведомления" hidden>
+        <div class="notif-head">
+          <h2>Уведомления</h2>
+          <span class="badge" id="notif-badge" hidden></span>
+          <button class="notif-read-all" id="read-all" type="button">Прочитать все</button>
+        </div>
+        <div id="notif-list"></div>
+        <div class="empty-state" id="notif-empty" hidden>Уведомлений пока нет.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

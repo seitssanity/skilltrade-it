@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillTrade IT — обмен знаниями в мире технологий</title>
+  <meta name="description" content="SkillTrade IT помогает находить единомышленников в IT, делиться навыками и опытом, общаться и расти профессионально.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth">
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <p class="page-label">Главная страница</p>
+
+    <section class="hero panel" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Платформа обмена знаниями</span>
+        <h1 id="hero-title">Обменивайтесь знаниями<br>в мире IT</h1>
+        <p>Учись, делись опытом и находи единомышленников. Развивай навыки и помогай расти другим.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="auth.html?mode=register">Начать</a>
+          <a class="btn btn-outline" href="#about">Узнать больше</a>
+        </div>
+      </div>
+      <div class="hero-photo-wrap">
+        <video class="hero-photo" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" aria-label="Видео: команда IT-специалистов работает над проектом">
+          <source src="https://videos.pexels.com/video-files/3255275/3255275-hd_1920_1080_25fps.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="home-section" id="about" aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title">Возможности платформы</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/></svg>
+          </span>
+          <div>
+            <h3>Обмен знаниями</h3>
+            <p>Делитесь опытом и получайте новые знания от практикующих специалистов.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <div>
+            <h3>Каталог навыков</h3>
+            <p>Находите нужных людей и навыки в удобном формате поиска и фильтров.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.4 2.8-5.5 6-5.5s5.5 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.1 4.4 1.8 4.9 4.4"/></svg>
+          </span>
+          <div>
+            <h3>Сообщество</h3>
+            <p>Общайтесь, задавайте вопросы и находите единомышленников для проектов.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l6-6 4 4 6-9"/><path d="M15 7h5v5"/></svg>
+          </span>
+          <div>
+            <h3>Профессиональный рост</h3>
+            <p>Применяйте знания на практике и уверенно двигайтесь к карьерным целям.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="home-section" aria-labelledby="showcase-title">
+      <h2 class="section-title" id="showcase-title">Знакомство с платформой</h2>
+      <div class="showcase-grid">
+        <article class="panel showcase-card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Специалисты вместе работают над проектом" loading="lazy" width="1200" height="800">
+          <div class="showcase-body">
+            <h3>Каталог специалистов</h3>
+            <p>Ищите людей по направлению, должности, программе, уровню и навыкам. Связывайтесь с теми, кто готов поделиться опытом.</p>
+          </div>
+        </article>
+        <article class="panel showcase-card">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80" alt="Код программы на экране монитора" loading="lazy" width="1200" height="800">
+          <div class="showcase-body">
+            <h3>Обмен опытом</h3>
+            <p>Публикуйте статьи и разборы, прикрепляйте фото и видео, задавайте вопросы и получайте обратную связь от сообщества.</p>
+          </div>
+        </article>
+        <article class="panel showcase-card">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" alt="Люди обсуждают идеи у ноутбука" loading="lazy" width="1200" height="800">
+          <div class="showcase-body">
+            <h3>Сообщество и встречи</h3>
+            <p>Общайтесь в личных сообщениях, назначайте встречи и находите единомышленников для совместных проектов.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="home-columns">
+      <section class="info-panel panel" aria-labelledby="advantages-title">
+        <h2 class="section-title" id="advantages-title">Преимущества</h2>
+        <div class="advantages-grid">
+          <article class="advantage">
+            <h3>Доступность</h3>
+            <p>Общайтесь и делитесь опытом в любое время из любой точки мира.</p>
+          </article>
+          <article class="advantage">
+            <h3>Надёжность</h3>
+            <p>Проверенные пользователи и актуальная информация для роста.</p>
+          </article>
+          <article class="advantage">
+            <h3>Эффективность</h3>
+            <p>Практические знания и реальные кейсы, которые помогают работать лучше.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="info-panel panel" id="directions" aria-labelledby="directions-title">
+        <h2 class="section-title" id="directions-title">Популярные направления</h2>
+        <div class="directions-grid">
+          <a class="direction-link" href="catalog.html?q=Python">Python</a>
+          <a class="direction-link" href="catalog.html?q=Web">Web</a>
+          <a class="direction-link" href="catalog.html?q=Дизайн">Дизайн</a>
+          <a class="direction-link" href="catalog.html?q=Data">Data</a>
+          <a class="direction-link" href="catalog.html?q=Кибербезопасность">Кибербезопасность</a>
+          <a class="direction-link" href="catalog.html?q=Mobile">Mobile</a>
+          <a class="direction-link" href="catalog.html?direction=Искусственный интеллект">Искусственный интеллект</a>
+          <a class="direction-link" href="catalog.html?direction=Продукт">Продукт</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сообщество — SkillTrade IT</title>
+  <meta name="description" content="Сообщество SkillTrade IT: публикации с фото и видео, обмен опытом, комментарии и полезные советы.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="community">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="SkillTrade IT — на главную">SkillTrade <span>IT</span></a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Главное меню">
+        <a href="index.html" data-nav="home">Главная</a>
+        <a href="catalog.html" data-nav="catalog">Каталог навыков</a>
+        <a href="community.html" data-nav="community">Сообщество</a>
+        <a href="messages.html" data-nav="messages">Сообщения</a>
+        <a href="profile.html" data-nav="profile">Профиль</a>
+        <span class="nav-auth" id="nav-auth">
+          <button class="btn btn-primary btn-sm" id="auth-action" type="button">Войти</button>
+          <a class="btn btn-outline btn-sm" id="auth-register" href="auth.html?mode=register">Регистрация</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1 class="page-label">Сообщество</h1>
+
+    <div class="community-layout">
+      <section class="feed" aria-label="Лента публикаций">
+        <button class="btn btn-primary btn-lg btn-block" id="create-post-toggle" type="button">Создать публикацию</button>
+
+        <form class="panel post-form" id="post-form" hidden>
+          <h2>Новая публикация</h2>
+          <div class="field">
+            <label for="post-title">Заголовок</label>
+            <input class="input" id="post-title" type="text" required minlength="3" maxlength="100" placeholder="Например, как я настроил CI/CD за один день">
+          </div>
+          <div class="field">
+            <label for="post-body">Текст</label>
+            <textarea class="textarea" id="post-body" required minlength="10" maxlength="1000" placeholder="Поделитесь опытом, наблюдениями или вопросом"></textarea>
+            <span class="form-hint">От 10 до 1000 символов.</span>
+          </div>
+          <div class="field">
+            <label for="post-media">Фото или видео <span class="muted">(необязательно)</span></label>
+            <input class="input input-file" id="post-media" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,video/ogg">
+            <span class="form-hint">Фото до 8 МБ (JPG, PNG, WebP, GIF), видео до 40 МБ (MP4, WebM, MOV). Один файл.</span>
+            <div class="media-preview" id="media-preview" hidden></div>
+          </div>
+          <p class="form-error" id="post-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="post-submit">Опубликовать</button>
+            <button class="btn btn-outline" type="button" id="post-cancel">Отмена</button>
+          </div>
+        </form>
+
+        <div class="empty-state panel" id="posts-loading">Загружаем публикации…</div>
+        <div class="posts-list" id="posts-list"></div>
+        <div class="empty-state panel" id="posts-empty" hidden>
+          <strong>Публикаций пока нет</strong>
+          Станьте первым, кто поделится опытом с сообществом.
+        </div>
+      </section>
+
+      <aside class="community-aside" aria-label="Советы и обсуждения">
+        <section class="panel aside-card" id="tips">
+          <h2 class="section-title">Советы</h2>
+          <ul class="aside-list">
+            <li>Пишите понятные заголовки</li>
+            <li>Делитесь практическим опытом</li>
+            <li>Добавляйте фото и видео по теме</li>
+            <li>Будьте вежливы и уважайте других</li>
+          </ul>
+        </section>
+        <section class="panel aside-card">
+          <h2 class="section-title">Популярные обсуждения</h2>
+          <ul class="aside-list" id="popular-list">
+            <li>Загружаем…</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 SkillTrade IT. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>
